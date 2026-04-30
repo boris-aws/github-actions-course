@@ -1,0 +1,59 @@
+name: 07 - Capstone Starter
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # TODO: Set up the project and run lint.
+      - run: echo "lint"
+
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # TODO: Set up the project and run tests.
+      - run: echo "test"
+
+  build:
+    needs: [lint, test]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      image-tag: ghcr.io/${{ github.repository }}:${{ github.sha }}
+    steps:
+      # TODO: Build a Docker image and upload a build-summary artifact.
+      - run: echo "build"
+
+  deploy-staging:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: staging
+    steps:
+      - run: echo "Deploying ${{ needs.build.outputs.image-tag }} to staging"
+
+  deploy-production:
+    needs: deploy-staging
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: production
+    steps:
+      - run: echo "Deploying to production after approval"
+

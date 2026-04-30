@@ -1,0 +1,33 @@
+name: 03 - Outputs and Artifacts Starter
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      # TODO: Expose the version step output as a job output named app-version.
+      app-version: ""
+    steps:
+      - uses: actions/checkout@v4
+      - id: version
+        run: echo "value=1.0.${{ github.run_number }}" >> "$GITHUB_OUTPUT"
+      - run: mkdir -p dist && echo "Build ${{ steps.version.outputs.value }}" > dist/build.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-dist
+          path: dist/
+
+  deploy-preview:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # TODO: Download app-dist and print the version from needs.build.outputs.app-version.
+      - run: echo "Add artifact download and version output here"
+

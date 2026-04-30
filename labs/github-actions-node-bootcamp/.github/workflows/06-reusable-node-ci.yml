@@ -1,0 +1,22 @@
+name: 06 - Reusable Node CI
+
+on:
+  workflow_call:
+    inputs:
+      node-version:
+        required: false
+        type: string
+        default: "20"
+
+permissions:
+  contents: read
+
+jobs:
+  node-ci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # TODO: Use the local composite action to set up the project.
+      - run: npm run lint
+      - run: npm test
+
