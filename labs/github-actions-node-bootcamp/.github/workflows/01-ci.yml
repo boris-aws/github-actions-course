@@ -1,0 +1,26 @@
+name: 01 - CI Starter
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Build and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # TODO: Set up Node.js 20 with npm caching.
+
+      # TODO: Install dependencies with npm ci.
+
+      # TODO: Run lint and tests.
+

@@ -1,0 +1,15 @@
+name: 06 - Reusable Caller Solution
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  call-node-ci:
+    uses: ./.github/workflows/06-reusable-node-ci.yml
+    with:
+      node-version: "20"
+

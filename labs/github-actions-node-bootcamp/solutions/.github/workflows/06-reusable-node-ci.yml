@@ -1,0 +1,24 @@
+name: 06 - Reusable Node CI Solution
+
+on:
+  workflow_call:
+    inputs:
+      node-version:
+        required: false
+        type: string
+        default: "20"
+
+permissions:
+  contents: read
+
+jobs:
+  node-ci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: ./.github/actions/setup-node-project
+        with:
+          node-version: ${{ inputs.node-version }}
+      - run: npm run lint
+      - run: npm test
+

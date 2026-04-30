@@ -1,0 +1,23 @@
+name: 05 - Deployment Gates Starter
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Target environment
+        required: true
+        type: choice
+        options: [staging, production]
+        default: staging
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # TODO: Connect this job to the selected environment.
+    steps:
+      - run: echo "Deploying to ${{ inputs.environment }}"
+

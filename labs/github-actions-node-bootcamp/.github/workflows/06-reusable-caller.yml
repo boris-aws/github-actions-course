@@ -1,0 +1,16 @@
+name: 06 - Reusable Caller Starter
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  call-node-ci:
+    # TODO: Call ./.github/workflows/06-reusable-node-ci.yml with Node 20.
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Replace this job with a reusable workflow call"
+

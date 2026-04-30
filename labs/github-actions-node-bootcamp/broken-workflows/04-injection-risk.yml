@@ -1,0 +1,14 @@
+name: Broken - Injection Risk
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect-title:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "PR title is ${{ github.event.pull_request.title }}"
+
